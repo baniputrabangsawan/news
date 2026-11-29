@@ -1,5 +1,59 @@
 # 📰 Info Terkini: Tools, AI Agent & Design Trends
-*Terakhir diperbarui: 28 November 2026*
+*Terakhir diperbarui: 29 November 2026*
+
+---
+
+## 🆕 UPDATE 29 NOVEMBER 2026
+
+### A. ⚠️ Microsoft Agent Framework Kena Supply-Chain Attack — Versi Rusak di PyPI (17 November 2026)
+Insiden keamanan paling penting bulan ini untuk siapa pun yang memakai stack agen Microsoft:
+- **Apa yang terjadi:** Dua rilis berbahaya paket Python `agent-framework` (**1.26.1** dan **1.26.2**) dipublikasikan ke PyPI pada 17 November 2026, lalu di-quarantine. **1.26.0 adalah rilis bersih terakhir.**
+- **Dampak:** Repo GitHub Microsoft di-take private selama investigasi berjalan — itu sebabnya angka star tidak bisa dibaca dan halaman releases tampak kosong dari luar.
+- **Yang harus dilakukan:** Kalau pernah install 1.26.1 atau 1.26.2 → bangun ulang environment dari nol (jangan upgrade in-place) dan **rotate semua kredensial** di mesin/CI runner tersebut.
+- **Konteks:** AutoGen resmi **diarsipkan** — README-nya menyebut proyek "no longer actively maintained by Microsoft" dan mengarahkan user baru ke Agent Framework. Semantic Kernel juga sudah di-rename jadi bagian dari Agent Framework (paket lamanya masih dapat maintenance release saja).
+- **Pelajaran umum:** versi framework agen sekarang bergerak tiap 1–2 minggu. `pip install` tanpa pin + tanpa hash = risiko nyata. Pin versi eksak, aktifkan `--require-hashes` di production, dan pantau PyPI provenance.
+🔗 [BetterClaw: Best AI Agent Frameworks 2026 (update 25 Nov)](https://www.betterclaw.io/blog/ai-agent-frameworks) | [GitHub: microsoft/agent-framework](https://github.com/microsoft/agent-framework/releases)
+
+### B. OVHcloud AI Agents — Managed Agent Harness, Alpha Desember 2026
+OVHcloud masuk pasar managed agent runtime dengan paket yang cukup lengkap (bukan cuma model + API):
+- **12 komponen bawaan:** models (AI Endpoints atau provider sendiri) · 29.000+ tool MCP siap pakai (Jira, GitLab, Confluence, Notion, Slack) · sandbox per sesi · channels (Slack, Telegram, chat apps) · memory (fakta durable) · skills (prosedur reusable) · sub-agents · schedules (cron & alarm) · files · approvals (human-in-the-loop) · templates · API per-agent token.
+- **Pola konfigurasi:** deklaratif lewat satu objek JSON — model, `connectors` dengan auth OAuth, dan `tool_permissions.rules` yang bisa di-set `ask` untuk aksi sensitif (contoh: `gitlab__create_merge_request → ask`).
+- **Harga:** gratis selama alpha; yang dibayar hanya token AI Endpoints.
+- **Kenapa relevan:** ini konfirmasi kedua bahwa bentuk produk agen 2026/2027 = **harness lengkap** (memory + skills + sandbox + approvals + channels), bukan sekadar SDK. Kalau kamu membangun agent dari nol, komponen inilah yang harus kamu tiru urutannya.
+🔗 [OVHcloud Labs: AI Agents](https://labs.ovhcloud.com/en/ai-agents)
+
+### C. Microsoft Foundry di Ignite 2026 — Governance Fleet, Agent Optimizer & Skill Learning (24 November 2026)
+Fokus Ignite tahun ini bergeser dari "bikin agen" ke **mengelola banyak agen**:
+- **Fleet & Operations (public preview):** satu tampilan lintas project untuk melihat agen & model mana yang menghabiskan token, di mana error/latency spike.
+- **Compliance view:** menghubungkan policy ke agen, deployment model, dan toolbox yang melanggarnya — digabung dengan rekomendasi Defender for Cloud dan insight Purview. Azure Policy bisa mode **Audit** (flag) atau **Deny** (blokir create/update).
+- **Agent Optimizer:** jalur langsung dari trace masalah → perbaikan yang bisa diuji; juga mencari konfigurasi lebih murah yang tetap memenuhi bar kualitas.
+- **Skill learning:** mengekstrak skill reusable dari percakapan nyata.
+- **Relevansi desain/produk:** artinya dashboard observability agen (biaya, tool call, approval, audit trail) adalah komponen produk yang wajib dirancang, bukan afterthought.
+🔗 [Microsoft Foundry Blog: What's new at Ignite 2026](https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/)
+
+### D. Snapshot Versi Framework Agen per 25 November 2026
+Pembaruan peta versi (dicek langsung ke PyPI/npm/GitHub releases) — berguna untuk memilih stack:
+- **LangGraph** 1.2.24 (Py) / 1.7.5 (JS) · **LangChain** 1.5.2 · **CrewAI** 1.15.45 · **Agno** 3.2.1 · **Pydantic AI** 2.74.0 · **Google ADK** 2.15.1 (Py) / 2.5.0 (TS) · **Mastra** @mastra/core 1.86.0 · **AWS Strands** 1.66.0 · **Microsoft Agent Framework** 1.26.0 (Py) / 1.28.0 (.NET) · **OpenAI Agents SDK** 0.26.0 · **Claude Agent SDK** 0.2.189.
+- **Yang belum stabil:** OpenAI Agents SDK & Claude Agent SDK masih pre-1.0 (wajib pin versi ketat). **DeepSeek Harness** 287K star tapi masih developer preview — paling banyak di-track GitHub, tapi jangan dipakai produksi.
+- **Runtime baru:** **Google AX** (Go, Apache 2.0, versi 0.3.1 pre-stable) — target: menjalankan banyak agen di Kubernetes, self-host.
+- **Pola:** semua framework besar sekarang MIT/Apache dan MCP-first; pembeda utama bergeser ke kualitas harness (memory, eval, observability), bukan fitur agent loop-nya.
+🔗 [BetterClaw: AI Agent Frameworks Comparison](https://www.betterclaw.io/blog/ai-agent-frameworks) | [XYZ Lab: AI agent frameworks 2026](https://xyzlab.in/recipes/ai-agent-frameworks)
+
+### E. 🎨 Google A2UI 1.0 & Ekonomi "AI Credits" di Tool Desain (11 November 2026)
+Dua perubahan konkret pada cara UI dihasilkan dan dibayar:
+- **A2UI 1.0 (11 Nov 2026):** protokol Google untuk **generative UI di dalam chat** — agen mengirim deskripsi komponen terstruktur, bukan HTML bebas, lalu client merender dengan komponen native miliknya. Konsekuensi desain: kamu harus mendesain **komponen yang bisa dirakit agen** (punya kontrak data jelas, state kosong/error/generating), bukan cuma layar jadi.
+- **AI credits jadi baris biaya baru:** Figma menetapkan 3.000 credit/bulan untuk seat Professional Full, dan memperkirakan satu alur checkout 5 layar dari agent-nya memakan **300+ credit**. Fitur code layers Figma (open beta 15 Okt 2026) juga akan menghabiskan credit setelah promo berakhir.
+- **Implikasi produk:** "berapa credit per task" sekarang jadi pertanyaan desain — sama seperti dulu "berapa request per halaman". Perlu indikator pemakaian, batas, dan fallback saat credit habis.
+🔗 [Kite: Design trends 2027 (17 Nov 2026)](https://kite.new/blog/design-trends)
+
+### F. 🎨 Tren Web 2027: Dua Pembaca, HTML Primitives & Type sebagai Hero
+Kompilasi berbasis pemindaian situs nyata (bukan opini) memberi sinyal yang lebih tajam:
+- **"Pages built for two readers":** Google AI Overviews menjangkau 2 miliar+ orang/bulan; AI Mode melewati 100 juta user bulanan di AS & India (Alphabet Q2 2025). ChatGPT Atlas dan Perplexity Comet menjelajah situs atas nama user → halaman harus terbaca manusia **dan** agen (struktur semantik, data terstruktur, konten yang bisa dikutip).
+- **Trend yang DIPERTAHANKAN:** asymmetrical/broken grid, bento grid (sudah mainstream — tidak lagi jadi pembeda), kinetic typography (type jadi hero), microinteraction dengan tombol matikan, neo-minimalism dengan "warm whites + satu aksen keras".
+- **Trend yang DI-DROP:** voice-activated navigation, immersive AR, collaborative multi-user UX (itu pola produk, bukan tren website), retro futurism & brutalism mulai pudar.
+- **Native HTML primitives:** `<dialog>` (fokus management otomatis, modal & non-modal) dan **Popover API** menggantikan banyak JavaScript overlay — plus CSS Grid + **container queries** membuat layout modular adaptif per tile. Efeknya: motion & overlay makin murah, dan baseline aksesibilitas naik gratis.
+- **Angka pengingat:** ~4 dari 10 situs sudah pakai variable font; satu keluarga variable + warna `oklch` cukup untuk seluruh sistem. Gartner: 65% konsumen bilang brand membuat terlalu banyak konten AI — default AI harus jadi titik awal, bukan hasil akhir.
+🔗 [WebYansh: Top 19 Web Design Trends 2027 (137 situs di-scan)](https://webyansh.com/post/top-web-design-trends) | [Lovart: Web Design Trends 2027](https://www.lovart.ai/blog/web-design-trends-2027) | [Kite: Design trends 2027](https://kite.new/blog/design-trends)
 
 ---
 
@@ -871,4 +925,4 @@ W3C mulai menyusun WCAG 3.0 sebagai update mayor dari WCAG 2.2:
 
 ---
 
-*Sumber: Kurasi riset harian seputar developer tools, agentic AI frameworks, dan tren desain antarmuka UI/UX (22–26 November 2026).*
+*Sumber: Kurasi riset harian seputar developer tools, agentic AI frameworks, dan tren desain antarmuka UI/UX (22–29 November 2026).*
