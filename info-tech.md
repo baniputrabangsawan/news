@@ -1,7 +1,48 @@
 # 📰 Info Terkini: Tools, AI Agent & Design Trends
-*Terakhir diperbarui: 29 November 2026*
+*Terakhir diperbarui: 30 November 2026*
 
 ---
+
+## 🆕 UPDATE 30 NOVEMBER 2026
+
+### A. 🚨 Hari Ini: OpenAI Agent Builder Resmi Ditutup (30 November 2026)
+Tonggak penting buat siapa pun yang masih pakai builder visual OpenAI:
+- **Status:** OpenAI Agent Builder **shut down 30 November 2026**. OpenAI mengarahkan semua user code-based ke **Agents SDK** (Python/TypeScript, MIT).
+- **Arti migrasi:** workflow visual harus di-refactor jadi `Runner` loop + `handoffs` + `tools` + `guardrails` di kode. Tidak ada tombol "ekspor ke SDK" yang sempurna — anggap ini rewrite, bukan convert.
+- **Yang ikut hilang:** dashboard eval lama (Evals juga sudah deprecated per Juni 2026) — ganti ke tracing SDK + eval pipeline sendiri.
+- **Pelajaran produk:** jangan taruh logika bisnis di builder visual vendor yang umurnya belum 2 tahun. Simpan definisi workflow sebagai kode di repo sendiri, pakai builder cuma untuk prototipe.
+🔗 [OpenAI: Deprecations & Agent Builder migration](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder) | [Speakeasy: Choosing an agent framework in 2026](https://www.speakeasy.com/blog/ai-agent-framework-comparison)
+
+### B. Vercel AI SDK 7 — Tool Approval per Agent + Durable Agent (`WorkflowAgent`)
+Update besar di stack TypeScript-native:
+- **Agent-level tool approvals:** approval bisa didefinisikan di level agent/tool, bukan disisipkan manual di prompt — tool sensitif ditahan sampai di-approve.
+- **Durable agents via `WorkflowAgent`:** agent bisa bertahan melewati restart/deploy, bukan cuma satu request hidup.
+- **Lisensi:** Apache 2.0, jalan di host Node.js apa pun (Vercel opsional). npm downloads ~124 juta/bulan — paling banyak dipakai di antara framework yang disurvei.
+- **Pola industri:** approval sebagai *primitive* sekarang ada di semua stack besar — OpenAI Agents SDK (HITL), LangGraph (interrupts), AI SDK 7 (tool approvals). Kalau bikin agent hari ini, desain alur approval dari awal, bukan tempelan.
+🔗 [Vercel: What is WorkflowAgent](https://vercel.com/kb/guide/what-is-workflowagent) | [Speakeasy comparison](https://www.speakeasy.com/blog/ai-agent-framework-comparison)
+
+### C. Jebakan Lisensi & Harga yang Sering Kelewat — Claude Agent SDK & Mastra
+Dua kasus yang gampang bikin salah asumsi "open source = bebas komersial":
+- **Claude Agent SDK:** file `LICENSE` dan classifier PyPI bilang **MIT**, tapi bagian "License and terms" di README menyatakan penggunaan diatur **Anthropic Commercial Terms** — termasuk saat dipakai untuk produk/layanan yang kamu jual ke customer. Versi: **0.2.175** (PyPI) vs **0.3.314** (npm) — nomornya beda jalur, jangan disamakan.
+- **Claude Managed Agents (beta):** model harga **token + $0.08 per session-hour** — biaya ikut lama sesi hidup, bukan cuma token. Ini penting untuk estimasi unit economics agent long-running.
+- **Mastra:** core Apache 2.0, tapi folder `ee/` pakai Enterprise License. Platform: free Starter, **$250/mo Teams**.
+- **Kebiasaan aman:** baca README "License and terms" dulu sebelum `LICENSE`/classifier, dan catat biaya per-sesi (bukan per-token) untuk agent yang hidup lama.
+🔗 [IT Labs: Agent frameworks & coding agents 2026](https://www.it-labs.in/research/frameworks/) | [Speakeasy comparison](https://www.speakeasy.com/blog/ai-agent-framework-comparison)
+
+### D. Snapshot Versi + Dua Deadline yang Wajib Dicatat (per 30 November 2026)
+- **Versi terkini:** **LangGraph 1.2.22** (14 Nov, Py) / 1.7.5 (JS) · **CrewAI 1.15.42** (18 Nov) · **OpenAI Agents SDK 0.25.0** (18 Nov, **masih pre-1.0**) · **Microsoft Agent Framework** punya SDK **Go** di repo terpisah (`microsoft/agent-framework-go`) · **Google ADK** sudah 5 bahasa (Python, TS, Java, Go, Kotlin).
+- **Deadline 1 — LangGraph 0.4:** line 0.4 cuma maintenance (security + bug kritis) sampai **Desember 2026**. Kalau masih di 0.4, jendela upgrade ke 1.x tinggal hitungan minggu.
+- **Deadline 2 — 11 Desember 2026:** OpenAI mematikan **snapshot GPT-5 awal dan o3**. Grep semua model string yang di-pin di config/`.env`/kode sebelum tanggal itu; kalau tidak, produksi mati mendadak tanpa perubahan kode.
+- **Catatan pola:** LangChain `create_agent` sekarang jalan di runtime LangGraph, legacy chains dipindah ke `langchain-classic` — artinya kode lama bisa tetap jalan tapi tanpa fitur baru.
+🔗 [IT Labs: frameworks research](https://www.it-labs.in/research/frameworks/) | [ibl.ai: open-source agent frameworks for enterprise](https://ibl.ai/blog/open-source-ai-agent-framework-enterprise-where-it-runs)
+
+### E. Design: Approval, Status, dan Biaya Agent Harus Jadi Bagian UI — Bukan Log Tersembunyi (Analisis)
+Bukan berita baru, tapi konsekuensi desain dari poin A–D di atas:
+- **Tiga state wajib di UI agent:** (1) *pre-action approval* — tampilkan tool + argumen + dampak sebelum dieksekusi; (2) *running* — progres per langkah, bukan spinner; (3) *hasil + revert* — hasil bisa ditinjau dan dibatalkan.
+- **Metering harus terlihat:** karena harga bergeser ke per-sesi/per-trace (Claude Managed Agents $0.08/session-hour, LangSmith per LSU), tampilkan konsumsi (sesi, trace, token) di UI. Biaya yang tak terlihat = tagihan yang mengejutkan.
+- **Dasar legal & platform:** EU AI Act Article 50 (berlaku 2 Agustus 2026) mewajibkan disclosure saat user berinteraksi dengan AI; Apple HIG (Juni 2026) sudah minta indikator refine/revert + feedback saat konten di-generate.
+- **Pola pricing tool 2026:** 80% dari 416 UI/UX tool yang di-track Toolradar punya free tier → paywall paling efektif ditaruh di *batas eksekusi* (jumlah run/sesi), bukan di fitur dasar.
+🔗 [Toolradar: UI/UX tools 2026](https://toolradar.com/blog/best-ui-ux-design) | [Apple HIG: Generative AI](https://developer.apple.com/design/human-interface-guidelines/applying-glanceable-ai-principles) | [NN/g: AI agents as users](https://www.nngroup.com/articles/ai-agents-as-users/)
 
 ## 🆕 UPDATE 29 NOVEMBER 2026
 
@@ -925,4 +966,4 @@ W3C mulai menyusun WCAG 3.0 sebagai update mayor dari WCAG 2.2:
 
 ---
 
-*Sumber: Kurasi riset harian seputar developer tools, agentic AI frameworks, dan tren desain antarmuka UI/UX (22–29 November 2026).*
+*Sumber: Kurasi riset harian seputar developer tools, agentic AI frameworks, dan tren desain antarmuka UI/UX (22–30 November 2026).*
