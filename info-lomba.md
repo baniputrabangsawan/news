@@ -1,6 +1,6 @@
 # 🏆 Info Lomba & Kompetisi Terbaru - November–Desember 2026
 
-*Terakhir diperbarui: 29 November 2026*
+*Terakhir diperbarui: 30 November 2026*
 
 Daftar lomba, hackathon, dan kompetisi informatika/teknologi aktif yang masih membuka pendaftaran (item dengan deadline yang sudah lewat sudah dibersihkan):
 
@@ -521,3 +521,35 @@ Daftar lomba, hackathon, dan kompetisi informatika/teknologi aktif yang masih me
     - **Hadiah:** Total lebih dari AED 2,5 juta; pemenang tiap kategori dapat grant USD 150.000
     - **Link:** https://www.dubaichamberdigital.com/
     - **Catatan:** Peserta dapat akses platform kompetisi, workshop, tutorial, dan mentoring. Kategori Youth AI Agent paling relevan untuk pelajar — perlu dicek ulang syarat domisili di link resmi.
+
+50. **Traspac Competition 2027 — Web/Mobile App & UI/UX Design** *(BARU 30 Nov)*
+    - **Penyelenggara:** PT Traspac Makmur Sejahtera (@traspac_competition)
+    - **Target Peserta:** Pelajar aktif tingkat akhir SMK/SMA/MA sederajat se-Indonesia (individu, bukan tim)
+    - **Cabang:** Web & Mobile App (upload repo GitHub + video + pitch deck) dan UI/UX Design (pitch deck, proposal teknis, desain Figma/Marvel)
+    - **Lokasi:** Online (pendaftaran & pengumpulan karya); final 20–22 Januari 2027
+    - **Deadline:** Pendaftaran 13 Oktober – 30 Desember 2026; penilaian 4–13 Januari 2027; finalis diumumkan 15 Januari 2027
+    - **Biaya:** Perlu dicek ulang di link resmi
+    - **Hadiah:** Perlu dicek ulang di link resmi (pengumuman juara 27 Januari 2027)
+    - **Link:** https://trascom.traspac.id/
+    - **Catatan:** Wajib follow & subscribe medsos Traspac serta posting twibbon di Instagram (akun tidak di-private). Hanya boleh daftar 1 bidang lomba.
+
+51. **Christmas Charity Coding Hackathon — Mosyan** *(BARU 30 Nov)*
+    - **Penyelenggara:** Mosyan Organizer (PT Momen Syukur Andalan)
+    - **Target Peserta:** Pelajar, mahasiswa, dan umum yang bisa coding (fokus bantu website organisasi sosial & panti asuhan)
+    - **Lokasi:** Luring — Mosyan Hub Bandung, Lab B, Bandung
+    - **Deadline:** Senin, 21 Desember 2026, 09.00–17.00 WIB
+    - **Biaya:** GRATIS
+    - **Hadiah:** Kontribusi sosial, portofolio proyek nyata, dan sertifikat (detail hadiah perlu dicek ulang di link resmi)
+    - **Link:** https://mosyanorganizer.id/event/christmas-charity-coding-hackathon
+    - **Catatan:** Kuota 150 kursi, saat pengecekan masih tersisa 133. Luring di Bandung — kalau dari Makassar, cek dulu apakah ada opsi remote/kontribusi online ke panitia.
+
+52. **AI for Indonesia Hackathon — Whimsi x The AI Community** *(BARU 30 Nov)*
+    - **Penyelenggara:** Whimsi (whimsi.fun) bersama The AI Community
+    - **Target Peserta:** Developer, founder, designer, mahasiswa, dan domain expert; boleh solo (akan di-match ke tim)
+    - **Tema:** Tiga track — Disaster Prevention & Relief/Climate, Public Information Access, Fintech
+    - **Lokasi:** Luring, Greater Jakarta (Tangerang) — venue diumumkan kemudian
+    - **Deadline:** Sabtu, 19 Desember 2026, 09.00–21.00 WIB. Halaman saat ini masih *early interest check*, aplikasi resmi dibuka menyusul via email
+    - **Biaya:** Perlu dicek ulang di link resmi
+    - **Hadiah:** Perlu dicek ulang di link resmi; 8–10 finalis presentasi langsung di depan juri
+    - **Link:** https://luma.com/gkfaddxl
+    - **Catatan:** Penilaian mencakup problem & user value, implementasi teknis, eksekusi produk, dampak/potensi startup, responsible AI, dan storytelling demo. Kontak: team@theaicommunity.xyz
