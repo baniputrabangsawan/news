@@ -1,6 +1,6 @@
 # 🎓 Info Workshop, Webinar & Bootcamp Teknologi - November–Desember 2026
 
-*Terakhir diperbarui: 29 November 2026*
+*Terakhir diperbarui: 30 November 2026*
 
 Daftar workshop, webinar, dan bootcamp tech/AI/UI-UX aktif (item yang jadwalnya sudah lewat sudah dibersihkan):
 
@@ -503,3 +503,43 @@ Daftar workshop, webinar, dan bootcamp tech/AI/UI-UX aktif (item yang jadwalnya 
     - **Benefit:** Membangun website fungsional dengan Lovable AI, dasar struktur project, deploy sederhana, portofolio siap pakai
     - **Link:** https://myskill.id/bootcamp/
     - **Catatan:** Versi gratisnya ada di Free Short Class 28 Januari 2027 — pakai ini kalau butuh lebih cepat.
+
+55. **IDCH National Youth Digitalk 2026 — Vibe Coding: Ketika Bahasa Manusia Menjadi Bahasa Pemrograman** *(BARU 30 Nov)*
+    - **Penyelenggara:** IDCloudHost (@idcloudhost)
+    - **Target Peserta:** Pelajar, mahasiswa, developer pemula, dan umum yang tertarik AI & vibe coding
+    - **Format:** Webinar + panel discussion, live dari YouTube IDCloudHost
+    - **Jadwal:** Sabtu, 12 Desember 2026, 13.00–16.00 WIB
+    - **Biaya:** GRATIS
+    - **Benefit:** Cara AI mengubah proses merancang & membangun aplikasi, peluang dan skill yang dibutuhkan untuk vibe coding. Narasumber: Ari Eko Prasethio (Founder AIClub Indonesia), Dhany Indraswara (Founder Insyntive), Faiz Intifada Julian Romli (Design Engineer Mayar.id)
+    - **Link:** https://idcloudhost.com/event/idch-digital-youth-2026/
+    - **Catatan:** Live YouTube — tidak perlu daftar akun apa pun, cukup catat jadwalnya.
+
+56. **Webinar AI Cybersecurity, Cyber Risk Management & Beyond — IRMAPA** *(BARU 30 Nov)*
+    - **Penyelenggara:** Indonesia Risk Management Professional Association (IRMAPA)
+    - **Target Peserta:** Mahasiswa, praktisi IT/security, dan profesional manajemen risiko
+    - **Format:** Seminar online via Zoom (2,5 jam)
+    - **Jadwal:** Selasa, 15 Desember 2026, 09.00–11.30 WIB
+    - **Biaya:** GRATIS (e-sertifikat/poin PSB & PDU dikenakan biaya tambahan)
+    - **Benefit:** AI vs AI threat landscape, mengamankan Generative & Agentic AI, cyber risk management sebagai keputusan bisnis, cyber governance, dari incident response ke enterprise resilience. Narasumber: Mukhlis Prasetyo Aji (Data Trace Forensics Lab) & Dr. Dino Budi Prakoso (UNDIP)
+    - **Link:** https://irmapa.org/webinar-ai-cybersecurity/ (daftar via bit.ly/WebinarAICyber)
+    - **Catatan:** Cocok untuk yang mau jalur cybersecurity. CP: Rifqi +62 821-1770-3353.
+
+57. **MySkill Free Short Class: Figma for UI/UX Design** *(BARU 30 Nov)*
+    - **Penyelenggara:** MySkill (@myskill.id)
+    - **Target Peserta:** Pelajar, mahasiswa, desainer pemula yang mau belajar Figma dari nol
+    - **Format:** Live class via Zoom (90 menit) + mini task portofolio + grup Telegram
+    - **Jadwal:** Senin, 4 Januari 2027, 19.30–21.00 WIB
+    - **Biaya:** GRATIS + e-sertifikat
+    - **Benefit:** Membuat, mengedit, dan berkolaborasi pada desain UI/UX di Figma; wireframing; alur UX design process. Diskon 15% untuk Fullstack Intensive Bootcamp UI/UX
+    - **Link:** https://myskill.id/bootcamp/ui-ux-design-short-class
+    - **Catatan:** Kuota limited. Pasangan dari kelas UI/UX Design Introduction (10 Des 2026) yang sudah ada di daftar.
+
+58. **Kuliah Weekend — AI Vibecoding 101: Bikin Desain Website Pertamamu dalam 2 Jam** *(BARU 30 Nov)*
+    - **Penyelenggara:** Satu Persen (@satupersen.net)
+    - **Target Peserta:** Pemula total/non-techies, solopreneur, UI/UX designer, pekerja kantoran yang mau upskilling AI
+    - **Format:** Live class via Zoom (2 jam) + sesi diskusi + rekaman
+    - **Jadwal:** Minggu, 6 Desember 2026, 19.00 WIB
+    - **Biaya:** Berbayar — Rp125.000 (harga normal Rp350.000, diskon 64%)
+    - **Benefit:** Vibecoding dari ide ke website online, prompting untuk layout & estetika, iterasi desain, deploy ke hosting gratis, e-certificate
+    - **Link:** https://satupersen.net/webinar/v2/ai-designpertama
+    - **Catatan:** Tools yang dipakai v0.dev, Cursor, Claude (semua ada versi gratis). Berbayar tapi murah dan langsung praktik.
